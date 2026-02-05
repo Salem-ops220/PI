@@ -74,62 +74,9 @@ export class ShoppingService {
 
             return parsedResponse;
         } catch (error) {
-            console.error("⚠️  Gemini API Error - falling back to mock data:", error.message);
-            // Return mock data to demonstrate UI
-            return {
-                query: query,
-                recommendations: [
-                    {
-                        id: `product-${Date.now()}-1`,
-                        name: "Hydrating Moisture Cream",
-                        brand: "CeraVe",
-                        price: 16.99,
-                        description: "Rich, creamy moisturizer with ceramides and hyaluronic acid for intense hydration and skin barrier repair.",
-                        keyIngredients: ["Ceramides", "Hyaluronic Acid", "Glycerin"],
-                        skinTypes: ["Dry", "Sensitive"],
-                        benefits: ["Deep Hydration", "Barrier Repair", "Long-lasting Moisture"],
-                        imageUrl: "https://via.placeholder.com/300x300/9333EA/FFFFFF?text=CeraVe+Cream",
-                        rating: 4.7
-                    },
-                    {
-                        id: `product-${Date.now()}-2`,
-                        name: "Ultra Facial Cream",
-                        brand: "Kiehl's",
-                        price: 32.00,
-                        description: "Lightweight yet powerful moisturizer with squalane that provides 24-hour hydration for all skin types.",
-                        keyIngredients: ["Squalane", "Glacial Glycoprotein", "Avocado Oil"],
-                        skinTypes: ["Dry", "Normal", "Combination"],
-                        benefits: ["24hr Hydration", "Skin Softening", "Antioxidant Protection"],
-                        imageUrl: "https://via.placeholder.com/300x300/EC4899/FFFFFF?text=Kiehls+Cream",
-                        rating: 4.6
-                    },
-                    {
-                        id: `product-${Date.now()}-3`,
-                        name: "Rich Moisture Face Cream",
-                        brand: "Neutrogena",
-                        price: 19.99,
-                        description: "Dermatologist-tested cream with glycerin that deeply moisturizes and leaves skin soft and supple.",
-                        keyIngredients: ["Glycerin", "Sweet Almond Oil", "Vitamin E"],
-                        skinTypes: ["Dry", "Very Dry"],
-                        benefits: ["Intense Moisture", "Softens Skin", "Non-greasy Formula"],
-                        imageUrl: "https://via.placeholder.com/300x300/8B5CF6/FFFFFF?text=Neutrogena",
-                        rating: 4.5
-                    },
-                    {
-                        id: `product-${Date.now()}-4`,
-                        name: "Daily Moisture Therapy",
-                        brand: "Aveeno",
-                        price: 14.99,
-                        description: "Clinically proven to relieve dry skin with colloidal oatmeal and rich emollients.",
-                        keyIngredients: ["Colloidal Oatmeal", "Dimethicone", "Petrolatum"],
-                        skinTypes: ["Dry", "Sensitive", "Eczema-prone"],
-                        benefits: ["Soothes Dryness", "Clinically Proven", "Fragrance-free"],
-                        imageUrl: "https://via.placeholder.com/300x300/A855F7/FFFFFF?text=Aveeno",
-                        rating: 4.8
-                    }
-                ],
-                reasoning: `These moisturizers are specifically formulated for dry skin with hydrating ingredients like ceramides, hyaluronic acid, and glycerin. They provide deep, long-lasting moisture while strengthening the skin barrier. Perfect for "${query}".`
-            };
+            console.error("Gemini Error:", error);
+            // This will show you exactly what went wrong in the terminal
+            throw new InternalServerErrorException(`Gemini Failed: ${error.message}`);
         }
     }
 }
