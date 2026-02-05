@@ -17,9 +17,6 @@ export class ShoppingService {
 
         this.genAI = new GoogleGenerativeAI(apiKey);
 
-        // --- CHANGED MODEL HERE ---
-        // 'gemini-1.5-flash' is the most reliable free-tier model right now.
-        // It is faster and rarely gives 404 errors.
         this.model = this.genAI.getGenerativeModel({
             model: 'gemini-1.5-flash',
             generationConfig: {
@@ -75,7 +72,6 @@ export class ShoppingService {
             return parsedResponse;
         } catch (error) {
             console.error("Gemini Error:", error);
-            // This will show you exactly what went wrong in the terminal
             throw new InternalServerErrorException(`Gemini Failed: ${error.message}`);
         }
     }
